@@ -44,3 +44,11 @@ log 每 30 秒出 cycle，但根本冇真刷新，白守。保活冇意思，達
 「用呢個腳本幫我守 HA Go 名額：診所係 X、日期係 Y、最早時間係 Z，搶到見預約成功頁即通知我。」
 Agent 會自己裝 iphone-control、改設定、開腳本、睇 VERIFY 行驗證係咪真係守緊。
 前提你俾到：Mac、插住 Mac 嘅 iPhone／iPad、HA Go 已登入、目標診所已收藏。
+
+## 坑：開發者模式開關唔見咗
+iPad／iPhone 未連過 Xcode 嘅話，設定→私隱與保安最底根本冇「開發者模式」開關，唔係你搵唔到，係佢未出現。
+解法（唔使裝 Xcode）：用 idevice-tools（Poki 內置或自己裝）行
+`idevice-tools --udid <裝置UDID> amfi show`
+開關就會出現，開咗之後裝置要重啟一次確認。之後先至裝到 WDA、操控得到。
+另外：iOS 27 以下冇 displayservice，Poki 類工具撳唔到畫面，要行 WDA 路線（iphone-control 就係咁做）；
+iPad 上 HA Go 係放大版 iPhone app 置中，座標要加置中偏移，腳本已處理。
