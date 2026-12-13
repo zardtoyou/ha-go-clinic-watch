@@ -38,3 +38,9 @@ log 每 30 秒出 cycle，但根本冇真刷新，白守。保活冇意思，達
 而家腳本每輪撳完「更新」即讀回畫面，log 出 `VERIFY target_visible=... asof=...`：
 目標格唔見會自動捲動搵；「截至」約 30 分鐘冇郁會出 `VERIFY-STALE` 大聲警告。
 看守嗰邊亦唔好淨睇程序活唔活，要睇 VERIFY 行同截圖對版，冇驗證過唔算守緊。
+
+## 最簡單用法：交俾你嘅 agent
+唔使自己睇晒上面。將呢個 repo 連結交俾你嘅 AI agent（Muse／Codex 等），話佢知：
+「用呢個腳本幫我守 HA Go 名額：診所係 X、日期係 Y、最早時間係 Z，搶到見預約成功頁即通知我。」
+Agent 會自己裝 iphone-control、改設定、開腳本、睇 VERIFY 行驗證係咪真係守緊。
+前提你俾到：Mac、插住 Mac 嘅 iPhone／iPad、HA Go 已登入、目標診所已收藏。
