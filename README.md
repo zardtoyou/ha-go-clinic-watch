@@ -52,3 +52,10 @@ iPad／iPhone 未連過 Xcode 嘅話，設定→私隱與保安最底根本冇�
 開關就會出現，開咗之後裝置要重啟一次確認。之後先至裝到 WDA、操控得到。
 另外：iOS 27 以下冇 displayservice，Poki 類工具撳唔到畫面，要行 WDA 路線（iphone-control 就係咁做）；
 iPad 上 HA Go 係放大版 iPhone app 置中，座標要加置中偏移，腳本已處理。
+
+## 實例：我部 iPad
+我用嘅係 iPad（第6代，iPadOS 17.7.11）插 MacBook Air。呢部機未連過 Xcode，
+設定入面冇開發者模式開關，用 `amfi show` 先出現；開咗重啟確認。
+iPadOS 17 冇 displayservice，Poki 讀到畫面但撳唔到，最後行 iphone-control（WDA 路線）先通。
+HA Go 喺 iPad 係放大版 iPhone app（375x667 置中喺 1024x768），座標偏移 +324.5/+50.5。
+2026-12-13 17:11 搶到觀塘家庭醫學綜合中心翌日下午6:45，成功頁連登記繳費碼。
