@@ -324,7 +324,7 @@ def show_preparation_popup():
     items = [
         "iPhone／iPad 用 USB 線插住 Mac，解鎖，唔好鎖屏",
         "HA Go 已登入，停喺「預約家庭醫學診所」畫面",
-        "裝置開發者模式已開（第一次用要開，之後唔使）",
+        "第一次用，程式會一步步教你撳，你唔使識任何術語",
         "守候期間唔好拔線、唔好閂 HA Go",
     ]
     for i, text in enumerate(items, 1):
@@ -336,13 +336,13 @@ def show_preparation_popup():
                      side="left", padx=22)
     tk.Label(root, text="之後會一步步問你：為邊個預約、邊區邊間診所、"
              "幾點之後嘅時段先要。答完先開始守，成功會彈通知話你知。",
-             font=("Helvetica", 22), bg=_PICK_BG, fg=_PICK_SOFT,
+             font=("Helvetica", 26), bg=_PICK_BG, fg=_PICK_SOFT,
              wraplength=800, justify="left").pack(anchor="w", padx=36, pady=(26, 6))
     def done(ok):
         result["ok"] = ok; root.destroy()
     bar = tk.Frame(root, bg=_PICK_BG); bar.pack(pady=(30, 22))
     _pill_button(bar, "取消", 220, 78, 28, lambda: done(False)).pack(side="left", padx=12)
-    _pill_button(bar, "準備好，開始", 440, 78, 30,
+    _pill_button(bar, "準備好，開始", 480, 96, 34,
                  lambda: done(True), primary=True).pack(side="left", padx=12)
     root.protocol("WM_DELETE_WINDOW", lambda: done(False))
     root.mainloop()
@@ -375,14 +375,14 @@ def choose_identity_popup():
         cv, setter = _card(root, title, 800, 110, 34,
                            lambda m=mode: pick(m), align="left")
         cv.pack(padx=36, pady=(18, 2), anchor="w"); setters[mode] = setter
-        tk.Label(root, text=desc, font=("Helvetica", 22), bg=_PICK_BG,
+        tk.Label(root, text=desc, font=("Helvetica", 26), bg=_PICK_BG,
                  fg=_PICK_SOFT).pack(anchor="w", padx=64)
     result = {"mode": None}
     def done(ok):
         result["mode"] = chosen["mode"] if ok else None; root.destroy()
     bar = tk.Frame(root, bg=_PICK_BG); bar.pack(pady=(44, 22))
     _pill_button(bar, "取消", 220, 78, 28, lambda: done(False)).pack(side="left", padx=12)
-    _pill_button(bar, "確定，繼續", 440, 78, 30,
+    _pill_button(bar, "確定，繼續", 480, 96, 34,
                  lambda: done(True), primary=True).pack(side="left", padx=12)
     pick("others")
     root.protocol("WM_DELETE_WINDOW", lambda: done(False))
@@ -416,7 +416,7 @@ def input_identity_popup():
                        highlightthickness=2, highlightbackground=_PICK_LINE,
                        highlightcolor=_PICK_BRICK)
         ent.pack(anchor="w", padx=36, ipady=12); entries[key] = ent
-        tk.Label(root, text=example, font=("Helvetica", 21), bg=_PICK_BG,
+        tk.Label(root, text=example, font=("Helvetica", 25), bg=_PICK_BG,
                  fg=_PICK_SOFT).pack(anchor="w", padx=36, pady=(6, 0))
     warn = tk.Label(root, text="", font=("Helvetica", 23, "bold"),
                     bg=_PICK_BG, fg="#B00020", wraplength=800, justify="left")
@@ -433,7 +433,7 @@ def input_identity_popup():
         root.destroy()
     bar = tk.Frame(root, bg=_PICK_BG); bar.pack(pady=(36, 22))
     _pill_button(bar, "取消", 220, 78, 28, cancel).pack(side="left", padx=12)
-    _pill_button(bar, "確定，繼續", 440, 78, 30, done,
+    _pill_button(bar, "確定，繼續", 480, 96, 34, done,
                  primary=True).pack(side="left", padx=12)
     entries["hkid"].focus_force()
     root.protocol("WM_DELETE_WINDOW", cancel)
@@ -497,7 +497,7 @@ def choose_preferences_popup():
         cv, setter = _card(root, title, 800, 92, 30,
                            lambda v=mode: pick_mode(v), align="left")
         cv.pack(padx=36, pady=(14, 2), anchor="w"); mset[mode] = setter
-        tk.Label(root, text=desc, font=("Helvetica", 21), bg=_PICK_BG,
+        tk.Label(root, text=desc, font=("Helvetica", 25), bg=_PICK_BG,
                  fg=_PICK_SOFT, wraplength=780, justify="left").pack(
                      anchor="w", padx=64)
     result = {"ok": False}
@@ -512,7 +512,7 @@ def choose_preferences_popup():
         result["ok"] = ok; root.destroy()
     bar = tk.Frame(root, bg=_PICK_BG); bar.pack(pady=(36, 22))
     _pill_button(bar, "取消", 220, 78, 28, lambda: done(False)).pack(side="left", padx=12)
-    _pill_button(bar, "確定，繼續", 440, 78, 30,
+    _pill_button(bar, "確定，繼續", 480, 96, 34,
                  lambda: done(True), primary=True).pack(side="left", padx=12)
     pick_time(chosen["mins"]); pick_mode(chosen["mode"])
     root.protocol("WM_DELETE_WINDOW", lambda: done(False))
@@ -562,7 +562,7 @@ def show_summary_popup(book_for):
     bar = tk.Frame(root, bg=_PICK_BG); bar.pack(pady=(40, 22))
     _pill_button(bar, "取消，唔守", 260, 78, 28,
                  lambda: done(False)).pack(side="left", padx=12)
-    _pill_button(bar, "啱，開始守", 440, 78, 30,
+    _pill_button(bar, "啱，開始守", 480, 96, 34,
                  lambda: done(True), primary=True).pack(side="left", padx=12)
     root.protocol("WM_DELETE_WINDOW", lambda: done(False))
     root.mainloop()
@@ -675,9 +675,9 @@ def _pill_button(parent, text, w, h, font_size, on_click, primary=False):
     return cv
 
 def _picker_header(tk, root, title, subtitle, width):
-    tk.Label(root, text=title, font=("Helvetica", 34, "bold"),
+    tk.Label(root, text=title, font=("Helvetica", 40, "bold"),
              bg=_PICK_BG, fg=_PICK_INK).pack(anchor="w", padx=36, pady=(22, 2))
-    tk.Label(root, text=subtitle, font=("Helvetica", 20),
+    tk.Label(root, text=subtitle, font=("Helvetica", 24),
              bg=_PICK_BG, fg=_PICK_SOFT, wraplength=800, justify="left").pack(anchor="w", padx=36, pady=(0, 4))
 
 def choose_districts_checkbox():
@@ -918,7 +918,7 @@ def verify_1324():
         log("✓ 1 連接：裝置 Ready")
     else:
         log(f"✗ 1 連接：未連接 {txt[:200]}")
-        _popup("未連接裝置","請檢查：\n1. iPhone/iPad 用數據線插 Mac\n2. 裝置撳「信任」\n3. 設定開開發者模式\n4. 解鎖，唔好鎖屏\n搞好再撳好，程序會再查。")
+        _popup("未連接裝置","請檢查：\n1. iPhone/iPad 用數據線插 Mac\n2. 裝置撳「信任」\n3. 第一次用：程式會令手機多咗一個開關，跟住畫面一步步撳「開啟」，再入手機密碼，重開機一次就得，之後唔使再做\n4. 解鎖，唔好鎖屏\n搞好再撳好，程序會再查。")
         return False
     # 3 引導（截圖證據）
     els=elements(); labs=labels(els)
