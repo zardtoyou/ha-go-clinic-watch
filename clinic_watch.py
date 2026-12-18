@@ -326,6 +326,7 @@ def show_preparation_popup():
         "HA Go 已登入，停喺「預約家庭醫學診所」畫面",
         "第一次用，程式會一步步教你撳，你唔使識任何術語",
         "守候期間唔好拔線、唔好閂 HA Go",
+        "唔識撳就叫家人幫手，或者撳下面「讀俾我聽」",
     ]
     for i, text in enumerate(items, 1):
         row = tk.Frame(root, bg=_PICK_BG); row.pack(fill="x", padx=36, pady=10)
@@ -342,6 +343,8 @@ def show_preparation_popup():
         result["ok"] = ok; root.destroy()
     bar = tk.Frame(root, bg=_PICK_BG); bar.pack(pady=(30, 22))
     _pill_button(bar, "取消", 220, 78, 28, lambda: done(False)).pack(side="left", padx=12)
+    _pill_button(bar, "讀俾我聽", 300, 96, 30,
+                 lambda: subprocess.Popen(["say","-v","Sinji","開始之前請準備好。手機插線解鎖，唔好鎖屏。唔識撳就叫家人幫手。"])).pack(side="left", padx=12)
     _pill_button(bar, "準備好，開始", 480, 96, 34,
                  lambda: done(True), primary=True).pack(side="left", padx=12)
     root.protocol("WM_DELETE_WINDOW", lambda: done(False))
